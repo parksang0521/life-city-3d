@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>라이프 시티 3D — 1인칭 직업 생활 시뮬레이션</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- 화면 효과 -->
+  <div id="vig-dark" class="vig"></div>
+  <div id="vig-red" class="vig"></div>
+  <div id="vig-heat" class="vig"></div>
+  <div id="blink"></div>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"></div>
+
+    <div class="panel" id="hud-main">
+      <div id="h-date" class="muted"></div>
+      <div class="row-between"><div id="h-clock"></div><div id="h-pay" class="muted"></div></div>
+      <div id="h-money"></div>
+      <div class="bar"><span>🍚 포만감</span><div class="track"><div id="b-hunger" class="fill hunger"></div></div><em id="n-hunger"></em></div>
+      <div class="bar"><span>😴 수면</span><div class="track"><div id="b-rest" class="fill rest"></div></div><em id="n-rest"></em></div>
+      <div class="bar"><span>❤️ 건강</span><div class="track"><div id="b-health" class="fill health"></div></div><em id="n-health"></em></div>
+    </div>
+    <div class="panel" id="hud-job"></div>
+    <div class="panel hidden" id="hud-task"></div>
+
+    <div id="compass" class="hidden"><div id="compass-arrow">▲</div><div id="compass-label"></div></div>
+
+    <div class="panel" id="minimap-wrap"><canvas id="minimap" width="190" height="190"></canvas></div>
+    <div id="notify"></div>
+
+    <div id="prompt" class="hidden"></div>
+    <div id="speedo" class="hidden"></div>
+    <div id="clickhint" class="hidden">🖱️ 클릭하면 마우스로 시점 조작</div>
+
+    <div class="panel" id="help">
+      <b>조작법</b> <span class="muted">(H 숨기기)</span><br>
+      <kbd>WASD</kbd> 이동 · <kbd>마우스</kbd> 시점 · <kbd>←→</kbd> 회전 · <kbd>Shift</kbd> 달리기<br>
+      <kbd>E</kbd> 상호작용 · <kbd>F</kbd> 차 타기/내리기 · <kbd>V</kbd> 운전 시점<br>
+      <kbd>Tab</kbd> 휴대폰 · <kbd>M</kbd> 지도 · <kbd>Q</kbd> 음식 먹기 · <kbd>Esc</kbd> 메뉴<br>
+      <span class="muted">디버그: <kbd>F8</kbd> 1시간 경과 · <kbd>F9</kbd> +1000만원</span>
+    </div>
+  </div>
+
+  <!-- ===== 수면 ===== -->
+  <div id="sleep" class="hidden">
+    <div class="zz">💤</div>
+    <div id="sleep-clock"></div>
+    <div id="sleep-sub"></div>
+  </div>
+
+  <!-- ===== 공용 대화상자 ===== -->
+  <div id="modal" class="overlay hidden">
+    <div class="dialog">
+      <div class="dialog-head"><h2 id="modal-title"></h2><button id="modal-close" class="ghost">✕</button></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===== 사망 ===== -->
+  <div id="death" class="overlay hidden">
+    <div class="dialog death-dialog">
+      <h1>🕯️ 사망했습니다</h1>
+      <div id="death-body"></div>
+      <div class="btns center"><button id="btn-rebirth">새 인생 시작</button></div>
+    </div>
+  </div>
+
+  <!-- ===== 타이틀 ===== -->
+  <div id="title" class="overlay">
+    <div class="dialog title-dialog">
+      <h1>🏙️ 라이프 시티</h1>
+      <p class="subtitle">1인칭 직업 생활 시뮬레이션</p>
+      <p class="muted">현실 1시간 = 게임 하루. 일하고, 먹고, 자고, 월급으로 집과 차를 사세요.<br>굶거나 잠을 안 자면, 혹은 위험한 현장에서… 죽을 수도 있어요. 죽으면 처음부터.</p>
+      <label>이름 <input id="name-input" maxlength="10" placeholder="시민" autocomplete="off"></label>
+      <div class="btns center">
+        <button id="btn-new">새 인생 시작</button>
+        <button id="btn-continue" class="ghost" disabled>이어하기 (저장 없음)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="fade"></div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
